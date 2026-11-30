@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /project-works/
+Disallow: /metodo/
 
 Sitemap: https://www.mlpstudiocreativo.com/sitemap.xml
