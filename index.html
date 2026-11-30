@@ -1231,7 +1231,7 @@
         <p>Compila il modulo con qualche informazione in più: ci aiuta a capire se il tuo progetto è nelle nostre corde e a prepararci al meglio per la prima chiacchierata. Tutti i dati sono trattati in conformità al GDPR.</p>
       </div>
 
-      <form name="contact" method="POST" action="https://formsubmit.co/mlpstudiocreativo@gmail.com">
+      <form name="contact" method="POST" action="https://mlp-assistente.mlpstudiocreativo.workers.dev/richiesta">
         <input type="hidden" name="_subject" value="Nuova richiesta dal sito MLP Studio Creativo" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
@@ -1453,7 +1453,7 @@
           btn.textContent = 'Invio in corso...';
 
           var formData = new FormData(form);
-          fetch('https://formsubmit.co/ajax/mlpstudiocreativo@gmail.com', {
+          fetch('https://mlp-assistente.mlpstudiocreativo.workers.dev/richiesta', {
             method: 'POST',
             headers: { 'Accept': 'application/json' },
             body: formData
