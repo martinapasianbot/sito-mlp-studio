@@ -5,3 +5,4 @@ Disallow: /metodo/
 Disallow: /guide/
 
 Sitemap: https://www.mlpstudiocreativo.com/sitemap.xml
+Disallow: /call-commerciale/
