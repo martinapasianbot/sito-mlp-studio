@@ -389,6 +389,32 @@
     .results .grid.gx .cell,.results .grid.gx .cell.lc,.results .grid.gx .cell.lr{border-right:1px solid var(--paper-2);border-bottom:1px solid var(--paper-2)}
     .cover{height:60vh;min-height:380px}
   }
+
+  /* menu da telefono */
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;justify-self:end;padding:0;background:#fff;border:1px solid #000;border-radius:0;color:#000;cursor:pointer}
+    .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:1.5px;background:#000;position:relative;transition:transform .25s ease,background .25s ease}
+    .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+    .menu-btn span::before{top:-6px}
+    .menu-btn span::after{top:6px}
+    .menu-btn[aria-expanded="true"] span{background:transparent}
+    .menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+    .menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+    .menu-btn:focus-visible{outline:2px solid #000;outline-offset:2px}
+    .topbar .meta{display:none}
+    .topbar nav.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;width:100%;background:#fff;border-bottom:1px solid #000;padding:6px 20px 14px;z-index:60}
+    .topbar nav.open a{display:block;padding:16px 0;border-bottom:1px solid #e6e6e6;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#000;text-align:left}
+    .topbar nav.open a:last-child{border-bottom:none}
+    .topbar nav.open a::after{display:none}
+  }
+
+  .case-cta{padding:70px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
+  .case-cta .lab{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted)}
+  .case-cta .t{font-weight:300;font-size:clamp(28px,4vw,52px);letter-spacing:-0.03em;line-height:1.1;margin:0}
+  .case-cta .btn{display:inline-block;padding:16px 28px;background:#000;color:#fff;border:1px solid #000;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;transition:background .25s,color .25s;white-space:nowrap}
+  .case-cta .btn:hover{background:#fff;color:#000}
+  @media (max-width:900px){.case-cta{grid-template-columns:1fr;gap:18px;padding:50px 20px}}
 </style>
 
 <link rel="stylesheet" href="../assets/overlays.css" />
@@ -491,12 +517,14 @@
       <img src="../logo.svg" alt="MLP Studio Creativo" />
       <span class="brand-tag"><strong>Studio Creativo</strong>San Donà / Venezia</span>
     </a>
-    <nav>
+    <nav id="menu-principale">
       <a href="../index.html#servizi">Servizi</a>
+      <a href="../fiere-eventi.html">Fiere</a>
       <a href="../index.html#portfolio">Portfolio</a>
       <a href="../index.html#about">Studio</a>
       <a href="../index.html#contatti">Contatti</a>
     </nav>
+    <button type="button" class="menu-btn" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu-principale"><span aria-hidden="true"></span></button>
     <div class="meta">Case · Social · Personal brand</div>
   </header>
 
@@ -627,6 +655,13 @@
     </dl>
   </section>
 
+  <!-- CONTATTO -->
+  <section class="case-cta">
+    <span class="lab">— Contatto</span>
+    <p class="t display">Avete un progetto simile? <span class="italic">Raccontatecelo.</span></p>
+    <a class="btn" href="../index.html#contatti">Scriveteci →</a>
+  </section>
+
   <a href="de-piccoli.html" class="next">
     <span class="lab">— Prossimo progetto</span>
     <span class="title display">Immobiliare De Piccoli</span>
@@ -665,5 +700,16 @@
     })();
   </script>
 <script src="/assets/consenso.js" defer></script>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-principale');
+  if(!b||!n)return;
+  function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'));});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+  window.matchMedia('(min-width:901px)').addEventListener('change',function(m){if(m.matches)set(false);});
+})();
+</script>
 </body>
 </html>

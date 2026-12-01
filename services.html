@@ -155,6 +155,25 @@
   .h1-seo{display:block;font-family:Roboto,Arial,sans-serif;font-weight:400;font-style:normal;font-size:11px;line-height:1.5;letter-spacing:.25em;text-transform:uppercase;color:var(--muted,#7a7a7a);margin:0 0 22px;white-space:normal}
   .footer-zone{flex-basis:100%;width:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:10px}
   .footer-zone a{color:inherit;text-decoration:none}
+
+  /* menu da telefono */
+  .menu-btn{display:none}
+  @media (max-width:900px){
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;justify-self:end;padding:0;background:#fff;border:1px solid #000;border-radius:0;color:#000;cursor:pointer}
+    .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:1.5px;background:#000;position:relative;transition:transform .25s ease,background .25s ease}
+    .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+    .menu-btn span::before{top:-6px}
+    .menu-btn span::after{top:6px}
+    .menu-btn[aria-expanded="true"] span{background:transparent}
+    .menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+    .menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+    .menu-btn:focus-visible{outline:2px solid #000;outline-offset:2px}
+    .topbar .meta{display:none}
+    .topbar nav.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;width:100%;background:#fff;border-bottom:1px solid #000;padding:6px 20px 14px;z-index:60}
+    .topbar nav.open a{display:block;padding:16px 0;border-bottom:1px solid #e6e6e6;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#000;text-align:left}
+    .topbar nav.open a:last-child{border-bottom:none}
+    .topbar nav.open a::after{display:none}
+  }
 </style>
 <link rel="stylesheet" href="assets/overlays.css" />
 <script src="assets/overlays.js" defer></script>
@@ -287,15 +306,16 @@
     <img src="logo.svg" alt="MLP Studio Creativo" />
     <span class="brand-tag"><strong>Studio Creativo</strong>San Donà / Venezia</span>
   </a>
-  <nav>
+  <nav id="menu-principale">
     <a href="services.html" class="current">Servizi</a>
     <a href="production.html">Production</a>
     <a href="eventi.html">Eventi</a>
-    <a href="wedding.html">Wedding</a>
+    <a href="fiere-eventi.html">Fiere</a>
     <a href="index.html#portfolio">Portfolio</a>
     <a href="carriere.html">Carriere</a>
     <a href="index.html#contatti">Contatti</a>
   </nav>
+    <button type="button" class="menu-btn" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu-principale"><span aria-hidden="true"></span></button>
   <div class="meta">Servizi · Vol. II</div>
 </header>
 
@@ -305,12 +325,30 @@
     <div class="kicker">— 002 · Discipline</div>
     <h1><span class="h1-seo">Servizi di comunicazione per aziende in Veneto e Friuli</span>Cosa <span class="italic">facciamo,</span><br/>in dettaglio.</h1>
   </div>
-  <p class="lead">Undici discipline che convivono sotto la stessa voce. Non vendiamo singoli servizi a scaffale: costruiamo sistemi editoriali che durano nel tempo, dove ogni pezzo — il logo, la caption, il reel, lo spot, la serata, le foto del vostro giorno — è pensato per parlare la stessa lingua.</p>
+  <p class="lead">Dodici discipline che convivono sotto la stessa voce. Non vendiamo singoli servizi a scaffale: costruiamo sistemi editoriali che durano nel tempo, dove ogni pezzo — il logo, la caption, il reel, lo spot, la serata, le foto del vostro giorno — è pensato per parlare la stessa lingua.</p>
 </section>
 
-<!-- 01 BRAND IDENTITY -->
+<!-- 01 FIERE ED EVENTI -->
 <article class="svc-ed reveal">
   <div class="svc-num">01</div>
+  <div class="svc-body">
+    <div class="svc-kicker">— Fiere</div>
+    <h3 class="svc-title">Fiere <span class="italic">ed&nbsp;eventi</span></h3>
+    <p class="svc-desc">Il progetto dello stand e dei materiali: allestimento, grafiche, stampe, brochure e biglietti, tutto con lo stesso segno. In fiera siamo con voi e pubblichiamo foto, riprese e contenuti mentre i padiglioni sono aperti.</p>
+    <p class="svc-desc-muted">Dopo restano il video, le fotografie per il sito e per le presentazioni. Una regia sola, invece di un fornitore per lo stand, uno per le grafiche e nessuno per i contenuti.</p>
+    <ul class="svc-list">
+      <li>Progetto stand &amp; materiali</li>
+      <li>Contenuti sul posto</li>
+      <li>Video &amp; foto per dopo la fiera</li>
+    </ul>
+    <p class="svc-desc-muted" style="margin-top:24px"><a href="fiere-eventi.html" style="border-bottom:1px solid var(--ink);padding-bottom:2px;color:var(--ink)">Scopri Fiere ed eventi →</a></p>
+  </div>
+  <div class="svc-media" style="background-image:url('projects/img/made/made-fiera-01.jpg')"></div>
+</article>
+
+<!-- 02 BRAND IDENTITY -->
+<article class="svc-ed reveal">
+  <div class="svc-num">02</div>
   <div class="svc-body">
     <div class="svc-kicker">— Identità</div>
     <h3 class="svc-title">Brand <span class="italic">Identity</span></h3>
@@ -326,9 +364,9 @@
   <div class="svc-media" style="background-image:url('projects/img/retro/retro-07.jpg')"></div>
 </article>
 
-<!-- 02 WEB & DIGITAL -->
+<!-- 03 WEB & DIGITAL -->
 <article class="svc-ed reveal">
-  <div class="svc-num">02</div>
+  <div class="svc-num">03</div>
   <div class="svc-body">
     <div class="svc-kicker">— Digitale</div>
     <h3 class="svc-title">Web <span class="italic">&amp; Digital</span></h3>
@@ -344,9 +382,9 @@
   <div class="svc-media" style="background-image:url('projects/img/de-piccoli/depiccoli-01.jpg')"></div>
 </article>
 
-<!-- 03 EDITORIALE & PRINT -->
+<!-- 04 EDITORIALE & PRINT -->
 <article class="svc-ed reveal">
-  <div class="svc-num">03</div>
+  <div class="svc-num">04</div>
   <div class="svc-body">
     <div class="svc-kicker">— Carta</div>
     <h3 class="svc-title">Editoriale <span class="italic">&amp; Print</span></h3>
@@ -362,9 +400,9 @@
   <div class="svc-media" style="background-image:url('projects/img/retro/retro-10.jpg')"></div>
 </article>
 
-<!-- 04 VISUAL & MOTION -->
+<!-- 05 VISUAL & MOTION -->
 <article class="svc-ed reveal">
-  <div class="svc-num">04</div>
+  <div class="svc-num">05</div>
   <div class="svc-body">
     <div class="svc-kicker">— Immagine</div>
     <h3 class="svc-title">Visual <span class="italic">&amp; Motion</span></h3>
@@ -380,9 +418,9 @@
   <div class="svc-media" style="background-image:url('projects/img/retro/retro-04.jpg')"></div>
 </article>
 
-<!-- 05 SOCIAL MEDIA STRATEGY -->
+<!-- 06 SOCIAL MEDIA STRATEGY -->
 <article class="svc-ed reveal">
-  <div class="svc-num">05</div>
+  <div class="svc-num">06</div>
   <div class="svc-body">
     <div class="svc-kicker">— Strategia</div>
     <h3 class="svc-title">Social Media <span class="italic">Strategy</span></h3>
@@ -398,9 +436,9 @@
   <div class="svc-media" style="background-image:url('projects/img/retro/retro-03.jpg')"></div>
 </article>
 
-<!-- 06 PERSONAL BRANDING -->
+<!-- 07 PERSONAL BRANDING -->
 <article class="svc-ed reveal">
-  <div class="svc-num">06</div>
+  <div class="svc-num">07</div>
   <div class="svc-body">
     <div class="svc-kicker">— Presenza</div>
     <h3 class="svc-title">Personal <span class="italic">Branding</span></h3>
@@ -416,9 +454,9 @@
   <div class="svc-media" style="background-image:url('projects/img/piave-pesca/piave-01.jpg')"></div>
 </article>
 
-<!-- 07 COMMUNITY MANAGEMENT -->
+<!-- 08 COMMUNITY MANAGEMENT -->
 <article class="svc-ed reveal">
-  <div class="svc-num">07</div>
+  <div class="svc-num">08</div>
   <div class="svc-body">
     <div class="svc-kicker">— Relazione</div>
     <h3 class="svc-title">Community <span class="italic">Management</span></h3>
@@ -434,9 +472,9 @@
   <div class="svc-media" style="background-image:url('projects/img/forte48/forte48-01.jpg')"></div>
 </article>
 
-<!-- 08 COPYWRITING -->
+<!-- 09 COPYWRITING -->
 <article class="svc-ed reveal">
-  <div class="svc-num">08</div>
+  <div class="svc-num">09</div>
   <div class="svc-body">
     <div class="svc-kicker">— Parole</div>
     <h3 class="svc-title">Copy<span class="italic">writing</span></h3>
@@ -452,9 +490,9 @@
   <div class="svc-media" style="background-image:url('projects/img/biys/biys-01.jpg')"></div>
 </article>
 
-<!-- 09 PRODUCTION -->
+<!-- 10 PRODUCTION -->
 <article class="svc-ed reveal">
-  <div class="svc-num">09</div>
+  <div class="svc-num">10</div>
   <div class="svc-body">
     <div class="svc-kicker">— Casa di produzione</div>
     <h3 class="svc-title">MLP <span class="italic">Production</span></h3>
@@ -473,9 +511,9 @@
   </div>
 </article>
 
-<!-- 10 EVENTI -->
+<!-- 11 EVENTI -->
 <article class="svc-ed reveal">
-  <div class="svc-num">10</div>
+  <div class="svc-num">11</div>
   <div class="svc-body">
     <div class="svc-kicker">— Agenzia eventi</div>
     <h3 class="svc-title">MLP <span class="italic">Eventi</span></h3>
@@ -492,9 +530,9 @@
   <div class="svc-media" style="background-image:url('projects/img/forte48/forte48-04.jpg')"></div>
 </article>
 
-<!-- 11 WEDDING -->
+<!-- 12 WEDDING -->
 <article class="svc-ed reveal">
-  <div class="svc-num">11</div>
+  <div class="svc-num">12</div>
   <div class="svc-body">
     <div class="svc-kicker">— Wedding content</div>
     <h3 class="svc-title">MLP <span class="italic">Wedding</span></h3>
@@ -523,7 +561,7 @@
 <footer>
   <div>© 2026 MLP Studio Creativo</div>
   <div>San Donà di Piave · Venezia</div>
-  <div><a href="mailto:mlpstudiocreativo@gmail.com?subject=Parliamone%20davanti%20a%20un%20caff%C3%A8">mlpstudiocreativo@gmail.com</a> &middot; <a href="privacy.html">Privacy</a> · <a href="#" data-cookie-settings>Cookie</a> &middot; <a href="carriere.html">Carriere</a></div>
+  <div><a href="mailto:mlpstudiocreativo@gmail.com?subject=Parliamone%20davanti%20a%20un%20caff%C3%A8">mlpstudiocreativo@gmail.com</a> &middot; <a href="privacy.html">Privacy</a> · <a href="#" data-cookie-settings>Cookie</a> &middot; <a href="carriere.html">Carriere</a> · <a href="wedding.html">Wedding</a></div>
   <div class="footer-zone"><a href="agenzia-comunicazione-san-dona-di-piave.html">Agenzia di comunicazione a San Donà di Piave</a> · <a href="social-media-marketing-jesolo.html">Social media marketing a Jesolo</a> · <a href="fiere-eventi.html">Fiere ed eventi per aziende</a></div>
 </footer>
 
@@ -539,5 +577,16 @@
 </script>
 
 <script src="/assets/consenso.js" defer></script>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-principale');
+  if(!b||!n)return;
+  function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');}
+  b.addEventListener('click',function(){set(!n.classList.contains('open'));});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+  window.matchMedia('(min-width:901px)').addEventListener('change',function(m){if(m.matches)set(false);});
+})();
+</script>
 </body>
 </html>
