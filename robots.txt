@@ -3,6 +3,6 @@ Allow: /
 Disallow: /project-works/
 Disallow: /metodo/
 Disallow: /guide/
+Disallow: /call-commerciale/
 
 Sitemap: https://www.mlpstudiocreativo.com/sitemap.xml
-Disallow: /call-commerciale/
