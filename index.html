@@ -719,7 +719,7 @@
       "@id": "https://www.mlpstudiocreativo.com/#organization",
       "name": "MLP Studio Creativo",
       "alternateName": "MLP",
-      "description": "Studio creativo multidisciplinare con sede a San Donà di Piave (Venezia). Brand identity, web design, editoriale, visual, motion, social media strategy, personal branding, produzione video, eventi e wedding per brand esigenti in Italia ed Europa.",
+      "description": "Studio creativo multidisciplinare con sede a San Donà di Piave (Venezia). Brand identity, web design, editoriale, visual, motion, social media strategy, personal branding, produzione video, eventi e wedding per aziende del Nord Italia.",
       "url": "https://www.mlpstudiocreativo.com/",
       "logo": {"@type": "ImageObject", "url": "https://www.mlpstudiocreativo.com/og-mlp.jpg"},
       "image": "https://www.mlpstudiocreativo.com/og-mlp.jpg",
@@ -745,7 +745,9 @@
         {"@type": "Country", "name": "Italia"},
         {"@type": "Place", "name": "Veneto"},
         {"@type": "Place", "name": "Friuli-Venezia Giulia"},
-        {"@type": "Place", "name": "Europa"}
+        {"@type": "Place", "name": "Lombardia"},
+        {"@type": "Place", "name": "Emilia-Romagna"},
+        {"@type": "Place", "name": "Trentino-Alto Adige"}
       ],
       "priceRange": "€€€",
       "knowsAbout": [
@@ -793,6 +795,7 @@
 <meta name="twitter:description" content="Studio creativo a San Donà di Piave: strategia, video, social e siti per aziende strutturate in Veneto e Friuli." />
 <meta name="twitter:image" content="https://www.mlpstudiocreativo.com/og-mlp.jpg" />
 <!-- /SEO -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -838,7 +841,7 @@
 
   <!-- ============ MASTHEAD ============ -->
   <section class="masthead" id="top">
-    <div class="kicker">Studio Creativo · Veneto — Italia — Europa</div>
+    <div class="kicker">Studio Creativo · Veneto — Nord Italia</div>
     <h1 class="display" aria-label="Branding, siti, video e social a San Donà di Piave, Veneto — Idee e forma."><span class="h1-seo">Branding, siti, video e social · San Donà di Piave, Veneto</span>
       <span class="word"><span>Idee</span></span>
       <span class="word"><span class="amp">&amp;</span></span>
@@ -1228,7 +1231,7 @@
       </details>
       <details>
         <summary>Lavorate solo in Veneto?</summary>
-        <p>Per ora la maggior parte dei nostri clienti è in Veneto, ma non è una regola: lavoriamo da remoto senza problemi e siamo pronti a seguire progetti in tutta Italia e in Europa. Le distanze, oggi, sono un'idea vecchia.</p>
+        <p>Per ora la maggior parte dei nostri clienti è in Veneto, ma non è una regola: lavoriamo da remoto senza problemi e siamo pronti a seguire progetti in tutto il Nord Italia. Le distanze, oggi, sono un'idea vecchia.</p>
       </details>
       <details>
         <summary>Ma non siete troppo giovani?</summary>
@@ -1356,6 +1359,7 @@
 
         <div class="submit-row">
           <div class="submit-note">Ti rispondiamo entro 48 ore. Se preferisci, scrivici direttamente a <a href="mailto:mlpstudiocreativo@gmail.com?subject=Parliamone%20davanti%20a%20un%20caff%C3%A8">mlpstudiocreativo@gmail.com</a>.</div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGnpGQJ0nBcl_4sh" data-language="it" data-theme="light" style="margin:6px 0 14px"></div>
           <button type="submit">Invia richiesta</button>
         </div>
       </form>
@@ -1490,10 +1494,12 @@
             } else {
               throw new Error(data.message || 'Invio non riuscito');
             }
-          }).catch(function(){
+          }).catch(function(err){
             btn.disabled = false;
             btn.textContent = originalText;
-            alert("C'è stato un problema con l'invio. Riprova o scrivici direttamente a mlpstudiocreativo@gmail.com");
+            if(window.turnstile) try{ window.turnstile.reset(); }catch(x){}
+            var m = err && err.message && err.message.indexOf('robot') > -1 ? err.message : "C'è stato un problema con l'invio. Riprova o scrivici direttamente a mlpstudiocreativo@gmail.com";
+            alert(m);
           });
         });
       }
